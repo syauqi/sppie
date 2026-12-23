@@ -1,116 +1,129 @@
-<h1 align="center">Selamat datang di repository Sppie! 👋🏻</h1>
+# Sppie
 
-![sppie-preview](https://user-images.githubusercontent.com/46257169/173158527-bd0e7039-4a6b-40cc-b2aa-94afe8039bcf.png)
+Sppie is a web app to record school tuition payments (SPP), built with Laravel 8. It was made in 2021 for a vocational school final exam (UJIKOM). The interface is in Indonesian.
 
-<p></p>
+![Sppie home page](https://user-images.githubusercontent.com/46257169/173158527-bd0e7039-4a6b-40cc-b2aa-94afe8039bcf.png)
 
-<h4 align="center">Website pembayaran SPP dalam rangka menyelesaikan UJIKOM 2021 yang dibuat dengan <a href="https://laravel.com/" target="_blank">Laravel</a>.
-</h4>
+## Status
 
-<p></p>
+This repo was archived in December 2026 and is read-only. You can still clone or fork it, but it gets no fixes or updates.
 
-<p align="center">
-	<img src="https://img.shields.io/github/issues/syauqi/sppie?style=flat-square">
-	<img src="https://img.shields.io/github/stars/syauqi/sppie?style=flat-square"> 
-	<img src="https://img.shields.io/github/forks/syauqi/sppie?style=flat-square">
-	<img src="https://img.shields.io/github/license/syauqi/sppie?style=flat-square">
-	<img src="https://img.shields.io/badge/maintained%3F-no-red.svg?style=flat-square">
-	<img src="https://img.shields.io/github/followers/syauqi.svg?style=flat-square&label=followers">
-</p>
+**Do not put this app online.** The role and access checks are weak, most form input is not checked, and Laravel 8 stopped getting security updates in January 2023. Use it on your own computer to learn from.
 
-<p align="center">
-  <a href="#tentang">Tentang Project</a> •
-  <a href="#fitur">Fitur</a> •
-  <a href="#download">Download & Install</a> •
-  <a href="#dukungan">Dukungan</a> •
-  <a href="#lisensi">Lisensi</a>
-</p>
+## What it does
 
-<p></p>
+Sppie has three roles, each with its own dashboard:
 
-<h2 id="tentang">💸 Tentang Sppie</h2>
+- Admin: add, edit and delete students, staff and classes. Record payments, and export the tables to Excel, CSV and PDF or print them
+- Staff: see all payments and record new ones
+- Student: see their own payment history
 
-Website ini berfungsi sebagai pembayaran SPP bagi para siswa di SMKN 1 Ciamis, menjadi suatu studi kasus yang harus dipecahkan dalam rangka melaksanakan UJIKOM 2021.
+There are also public pages: home, about, FAQ and contact.
 
-<p></p>
+Sppie does not take payments online. An admin or staff member types in each payment by hand.
 
-<h2 id="fitur">✨ Fitur Tersedia</h2>
+## Built with
 
-- Autentikasi
-  - Autentikasi operator dan siswa [daftar dan login]
-- Pengelolaan Data SPP
-  - Siswa dapat melihat riwayat transaksi pembayaran SPP
-  - Operator dapat membuat transaksi dan mencetak pembayaran
+- PHP and Laravel 8.28.0, with Laravel Breeze 1.0.3 for login
+- MySQL
+- Stisla admin template with Bootstrap 4.3.1, for the dashboards
+- Bootstrap 5.0.0-beta2, for the public pages
+- DataTables 1.10.20, for the tables and exports
 
-<p></p>
+## Run it locally
 
-<h2 id="demo">🏠 Halaman Demo</h2>
+You need:
 
-Halaman demo dapat anda akses di https://sppie.herokuapp.com/ perlu diketahui server dapat tiba tiba mati atau website tidak dapat diakses, oleh karena itu baiknya anda coba di local
+- PHP 7.3, 7.4 or 8.0. The locked packages do not install on PHP 8.1 or newer
+- The PHP extensions `fileinfo` and `pdo_mysql`
+- Composer 2 and MySQL (XAMPP or Laragon is fine)
+- An internet connection, because Bootstrap, jQuery and DataTables load from CDNs
 
-<p></p>
+You do not need Node.js. The CSS and JavaScript files are already in the repo.
 
-<h2 id="syarat">💾 Prasyarat yang Diperlukan</h2>
-
-Berikut adalah daftar layanan dan aplikasi yang wajib dan diperlukan selama anda menjalankan aplikasi sppie jika anda belum menginstall nya maka disarankan untuk menginstall nya terlebih dahulu
-
-- PHP 8 & Web Server [XAMPP, LAMPP, MAMP]
-- Web Browser [Chrome, Firefox, Safari & Opera]
-- Internet [Karena menggunakan banyak CDN]
-
-<p></p>
-
-<h2 id="download">🐱‍💻 Panduan Menjalankan & Install Aplikasi</h2>
-
-Untuk menjalankan aplikasi atau web ini kamu harus install XAMPP atau web server lain dan mempunyai setidaknya satu web browser yang terinstall di komputer anda.
+1. Get the code and install the packages.
 
 ```bash
-# Clone repository ini atau download di
-$ git clone https://github.com/syauqi/sppie.git
-
-# Kemudian jalankan command composer install, ini akan menginstall resources yang laravel butuhkan
-$ composer install
-
-# Lakukan copy .env dengan cara ketik command seperti dibawah 
-$ cp .env.example .env
-
-# Generate key juga jangan lupa dengan command dibawah
-$ php artisan key:generate
-
-# Jangan lupa migrate database dengan cara membuat database di phpmyadmin atau aplikasi lainnya yang kalian pakai,
-# lalu jangan lupa untuk mengganti variable DB_DATABASE di file .env yang di folder project
-$ php artisan migrate
-
-# Lalu jalankan aplikasi kalian dengan command dibawah
-$ php artisan serve
-
-# Selamat aplikasi dapat anda nikmati di local!
+git clone https://github.com/syauqi/sppie.git
+cd sppie
+composer install
 ```
-<p></p>
 
-<h2 id="dukungan">💌 Dukungan</h2>
+2. Create the settings file and the app key. In Windows CMD, type `copy` in place of `cp`.
 
-Kalian bisa mendukung saya di platform trakteer! Dukungan kalian akan sangat membantu untuk saya, namun dengan anda star project ini juga sudah sangat membantu lho!
+```bash
+cp .env.example .env
+php artisan key:generate
+```
 
-<p></p>
+3. Create an empty MySQL database named `sppie`. Then open `.env` and check these lines.
 
-<a href="https://trakteer.id/syaufy" target="_blank"><img id="wse-buttons-preview" src="https://cdn.trakteer.id/images/embed/trbtn-red-5.png" height="40" style="border:0px;height:40px;" alt="Trakteer Saya"></a>
+```ini
+DB_DATABASE=sppie
+DB_USERNAME=root
+DB_PASSWORD=
+```
 
-<p></p>
+4. Open `database/seeders/DatabaseSeeder.php`. It holds one sample account for each role. Change the passwords before the next step, because the dashboards have no page to change them later.
 
-<h2 id="kontribusi">🤝 Kontribusi</h2>
+5. Create the tables and add the sample accounts and classes.
 
-Contributions, issues and feature requests sangat saya apresiasi karena aplikasi ini jauh dari kata sempurna. Jangan ragu untuk pull request dan membuat perubahan pada project ini.
+```bash
+php artisan migrate --seed
+```
 
-Berhubung Project ini saya selesaikan sendiri, namun banyak fitur dan banyak hal yang bisa diperbaiki maka bantuan kalian sangat saya apresiasi.
+6. Start the app.
 
-<p></p>
+```bash
+php artisan serve
+```
 
-<h2 id="lisensi">📝 Lisensi</h2>
+Open http://127.0.0.1:8000/auth and sign in with a username and password from the seeder. The app sends you to the dashboard for your role.
 
-- Copyright © 2022 SYAUQIZAIDAN KHAIRAN KHALAF
-- Sppie adalah aplikasi web open-source yang berlisensi dibawah lisensi MIT
+## Known limits
 
----
+- Always sign in through `/auth`. The home page is for guests only. If the browser reports too many redirects, open `/auth` again.
+- The Dashboard link in the staff and student menus points to the admin page. Use `/staff/dashboard` or `/student/dashboard`.
+- Payments cannot be edited, and the delete button for payments does not work.
+- Payments are linked to students by name, so the records of two students with the same name get mixed up.
+- The detail page for staff is missing, and the payment page for students shows the staff menu.
+- The year list in the payment form stops at 2024.
+- Some unused pages from another school project are still in `resources/views`.
+- The only tests are the default ones from Laravel Breeze.
 
-**<p align="center">Made with ❤️ by SYAUQIZAIDAN KHAIRAN KHALAF</p>**
+## Credits
+
+- [Stisla](https://github.com/stisla/stisla) admin template by Muhamad Nauval Azhar (MIT licence)
+- Made by Syauqizaidan Khairan Khalaf
+
+The pages show the name, logo and photos of a real school, and logos of government offices. They are sample content for the exam. This is not an official website of that school or those offices.
+
+## Support
+
+If this project helped you, you can support the author on Trakteer.
+
+<a href="https://trakteer.id/syaufy" target="_blank"><img src="https://cdn.trakteer.id/images/embed/trbtn-red-5.png" height="40" alt="Support on Trakteer"></a>
+
+## License
+
+The author's own code is under the [MIT licence](LICENSE).
+
+It does not cover the school and government logos, the photos or the libraries. They keep their own licences. Stisla has its own MIT licence, in `public/stisla`. Replace the logos and photos with your own if you reuse the code.
+
+## Ringkasan (Bahasa Indonesia)
+
+Sppie adalah aplikasi pencatatan pembayaran SPP yang dibuat dengan Laravel 8 untuk UJIKOM SMK tahun 2021. Ada tiga peran: admin, petugas dan siswa. Aplikasi ini hanya mencatat pembayaran, bukan menerima pembayaran online.
+
+**Status:** repo ini diarsipkan pada Desember 2026 dan hanya bisa dibaca. Kamu masih bisa clone atau fork, tetapi tidak ada perbaikan atau pembaruan lagi. Jangan dipasang di server publik, karena pengecekan hak aksesnya lemah dan versi Laravel-nya sudah lama.
+
+**Cara menjalankan:**
+
+1. Siapkan PHP 7.3, 7.4 atau 8.0 (ekstensi `fileinfo`, `pdo_mysql`), Composer 2 dan MySQL.
+2. Clone repo ini, lalu jalankan `composer install`.
+3. Salin `.env.example` menjadi `.env`, lalu jalankan `php artisan key:generate`.
+4. Buat database `sppie`, lalu cek `DB_USERNAME` dan `DB_PASSWORD` di `.env`.
+5. Ganti password akun contoh di `database/seeders/DatabaseSeeder.php`.
+6. Jalankan `php artisan migrate --seed`, lalu `php artisan serve`.
+7. Buka http://127.0.0.1:8000/auth dan masuk dengan username dari seeder.
+
+**Catatan:** nama, logo dan foto sekolah di dalam aplikasi hanya contoh untuk ujian. Ini bukan website resmi sekolah tersebut.
